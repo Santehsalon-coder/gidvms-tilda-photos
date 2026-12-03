@@ -1,0 +1,50 @@
+name: Publish verified Veconi gallery originals
+on:
+  push:
+    branches: [veconi-gallery-20261203]
+    paths: ['veconi-supplier-images.json', '.github/workflows/veconi-gallery-20261203.yml']
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            veconi-supplier-images.json
+            product-photos/veconi-20261203
+          sparse-checkout-cone-mode: false
+      - name: Download exact images and validate each digest
+        shell: python
+        run: |
+          import concurrent.futures, hashlib, json, pathlib, re, time, urllib.parse, urllib.request
+          images=json.loads(pathlib.Path("veconi-supplier-images.json").read_text())
+          assert len(images)==len({r[1] for r in images})==1218
+          root=pathlib.Path("product-photos/veconi-20261203")
+          def download(row):
+              name, digest, url=row
+              assert re.fullmatch(r"[a-f0-9]{24}\.(jpg|png|webp)", name) and name.startswith(digest[:24])
+              assert urllib.parse.urlsplit(url).netloc=="veconi.ru"
+              path=root/name[0]/name
+              path.parent.mkdir(parents=True,exist_ok=True)
+              for attempt in range(3):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"}),timeout=30) as reply:
+                          data=reply.read(32000001)
+                      assert len(data)<=32000000 and hashlib.sha256(data).hexdigest()==digest
+                      path.write_bytes(data)
+                      return
+                  except Exception:
+                      if attempt==2: raise
+                      time.sleep(2**attempt)
+          with concurrent.futures.ThreadPoolExecutor(5) as pool:
+              list(pool.map(download,images))
+      - name: Publish completed image set
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- product-photos/veconi-20261203
+          git commit -m 'Publish 1218 checked Veconi gallery images'
+          git push origin HEAD:veconi-gallery-20261203
