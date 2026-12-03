@@ -16,7 +16,7 @@ jobs:
             veconi-supplier-images.json
             product-photos/veconi-20261203
           sparse-checkout-cone-mode: false
-      - name: Download exact images and validate each digest
+      - name: Download and verify the supplier originals
         shell: python
         run: |
           import concurrent.futures, hashlib, json, pathlib, re, time, urllib.parse, urllib.request
