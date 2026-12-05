@@ -6,10 +6,13 @@ PARTS = ('338629674673','872810302623','759820970723','496159877623','4224526891
 SIZE=200
 ACCESSORIES = '180974060633'
 
-def page(part,index,size=SIZE,created=None,brands=None):
+def page(part,index,size=SIZE,created=None,brands=None,prices=None):
     params=dict(storepartuid=part,recid='3742006901',size=size,slice=index,getparts='true',getoptions='true',flag_root='withroot',c=int(time.time()*1000))
     if created:
         params['sort[created]'] = created
+    if prices:
+        if prices[0] is not None: params["filters[price:min]"] = prices[0]
+        if prices[1] is not None: params["filters[price:max]"] = prices[1]
     if brands:
         params['filters[brand][]'] = brands
     query=urllib.parse.urlencode(params,doseq=True)
@@ -143,6 +146,10 @@ def recover_ordered(part, native, size=SIZE):
 
 def collect(part):
     first=page(part,1); count=max(1,math.ceil(int(first['total'])/SIZE))
+    if part == ACCESSORIES and int(first["total"]) >= 10000:
+        from category_windows import recover_large
+        rows = recover_large(part, page, page(part, 1, 100), require_page)
+        return part, pack(part, rows, int(time.time() * 1000)), len(rows)
     # Two category workers, two page workers each: at most four API requests.
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         pages=[first,*pool.map(lambda i:page(part,i),range(2,count+1))]
