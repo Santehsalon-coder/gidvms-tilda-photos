@@ -50,5 +50,6 @@
   "vitra": {"labels": ["VitrA", "Витра"], "photos": ["883198492443"]},
   "barier": {"labels": ["БАРЬЕР", "Barrier"], "proof": {"172217513763": "барьер", "377640588333": "барьер"}, "photos": ["377640588333"]},
   "santa": {"labels": ["СаНта", "Santa"], "photos": ["285576038713"]},
-  "trugor": {"labels": ["Тругор", "Trugor"], "photos": ["133960701053"]}
+  "trugor": {"labels": ["Тругор", "Trugor"], "photos": ["133960701053"]},
+  "kolpa-san": {"labels": ["Kolpa-San", "Kolpa San", "Kolpasan", "Колпа-Сан", "Колпа Сан", "Колпасан"]}
 }
