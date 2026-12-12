@@ -379,6 +379,24 @@ jobs:
                   if brands: first['brands']=brands
               return first
 
+          def attach_product_paths(page):
+              cards = page["cards"] + page.get("followingCards", [])
+              url = ORIGIN + "/product/_resolve?uids=" + ",".join(card["uid"] for card in cards)
+              try:
+                  with urlopen(Request(url,headers={"User-Agent":"GID-Storefront-Snapshot/1.0"}),timeout=7) as reply:
+                      if reply.geturl() != url: return
+                      items = json.loads(reply.read(64_001)).get("items", {})
+              except (OSError,ValueError,TypeError,HTTPException):
+                  return
+              if not isinstance(items,dict): return
+              for card in cards:
+                  row = items.get(card["uid"])
+                  if not isinstance(row,dict) or row.get("choice") or row.get("model") != card["uid"] or row.get("uid") != card["uid"]:
+                      continue
+                  path = row.get("path", "")
+                  if isinstance(path,str) and re.fullmatch(r"/product/[a-z0-9]+(?:-[a-z0-9]+)*/[0-9]{6}/",path) and path.rstrip("/").rsplit("/",1)[1] == row.get("code"):
+                      card["productPath"] = path
+
           def preview_bytes(raw):
               with Image.open(BytesIO(raw)) as source:
                   if source.format not in {"JPEG","PNG","WEBP"} or source.width*source.height > 24_000_000:
@@ -463,6 +481,7 @@ jobs:
                               pages=await asyncio.gather(*(render(route,w) for w in WIDTHS))
                               stamp,products=bypart[part]
                               page=verify(route,pages,products)
+                              await asyncio.to_thread(attach_product_paths,page)
                               page={"part":part,"sourceAt":stamp,**page}
                               if route == SHOWER_SUBCATEGORY:
                                   await add_previews(page["cards"][:2], photo_gate)
