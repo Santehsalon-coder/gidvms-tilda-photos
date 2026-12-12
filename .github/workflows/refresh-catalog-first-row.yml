@@ -162,15 +162,29 @@ jobs:
             if (!total) return false;
             const cells = [...grid.children].filter(el => el.offsetWidth);
             if (cells.length < 4 || !cells.slice(0,4).every(el => /^\d{12}$/.test(el.dataset.productUid))) return false;
-            const cards = cells.slice(0,4).map(el => {
+            const cards = cells.slice(0,12).map(el => {
               const image = el.querySelector('.gc10-photo img,.gp12-photo img');
               const link = el.querySelector('a.gc10-photo,a.gp12-photo');
+              let href = link?.href || '';
+              if (href && window.GVSProductNavigation?.nativeLink) {
+                const native = window.GVSProductNavigation.nativeLink(href);
+                const uid = el.dataset.productUid;
+                if (native.origin === location.origin && native.pathname === '/' &&
+                    native.searchParams.get('gp') === uid && !native.searchParams.has('gv')) {
+                  const stable = new URL(location.href);
+                  stable.pathname = '/';
+                  stable.searchParams.set('gp', uid);
+                  href = stable.href;
+                }
+              }
               return {uid:el.dataset.productUid,title:text(el.querySelector('.gc10-title,.gp12-title')),
                 price:text(el.querySelector('.gc10-price,.gp12-price')),
                 photo:[image?.currentSrc,image?.getAttribute('src'),image?.dataset.imageSrc].find(s=>s?.startsWith('https://')) || '',
-                href:link?.href || ''};
+                href};
             });
-            if (!cards.every(c => c.title && c.price.includes('₽') && c.href && c.photo)) return false;
+            const end = cards.findIndex(c => !/^\d{12}$/.test(c.uid) || !c.title || !c.price.includes('₽') || !c.href || !c.photo);
+            if (end >= 0) cards.length = end;
+            if (cards.length < 4) return false;
             return {heading:text(root.querySelector('h1')), total:Number(total[1].replace(/ /g,'')), cards};
           }"""
 
@@ -290,10 +304,15 @@ jobs:
                   stable = await page.evaluate(PROBE, {"part":part, "sourceAt":stamp})
                   if not stable or any(stable[k] != result[k] for k in ("heading","total")):
                       raise ValueError("Native page changed while sampling")
-                  for before, after in zip(result["cards"], stable["cards"], strict=True):
+                  for before, after in zip(result["cards"][:4], stable["cards"][:4], strict=True):
                       if any(before[k] != after[k] for k in ("uid","price","title","href")) or photo_id(before["photo"]) != photo_id(after["photo"]):
                           raise ValueError("Native first row changed while sampling")
-                  result = stable
+                  limit = 4
+                  for before, after in zip(result["cards"][4:], stable["cards"][4:]):
+                      if any(before[k] != after[k] for k in ("uid","price","title","href")) or photo_id(before["photo"]) != photo_id(after["photo"]):
+                          break
+                      limit += 1
+                  result = {**stable, "cards": stable["cards"][:limit]}
                   if part not in seen or not result.get("heading") or result["total"] < len(result["cards"]):
                       raise ValueError("Unverified native product list")
                   if route == TOWEL_BRANDS_ROUTE:
@@ -302,44 +321,58 @@ jobs:
               finally:
                   await ctx.close()
 
+          def verify_card(card, mobile, products):
+              uid = card["uid"]
+              if any(card[k] != mobile[k] for k in ("uid","price","title","href")) or photo_id(card["photo"]) != photo_id(mobile["photo"]):
+                  raise ValueError(f"Viewport cards disagree for {uid}")
+              if uid not in products:
+                  raise ValueError(f"Wrong UID {uid}")
+              row = products[uid]
+              gallery = row.get("gallery") or []
+              if isinstance(gallery,str):
+                  gallery = json.loads(gallery)
+              editions = row.get("editions") or []
+              own_photos = {photo_id(entry["img"]) for entry in [*gallery,*editions] if isinstance(entry,dict) and entry.get("img")}
+              if photo_id(card["photo"]) not in own_photos:
+                  raise ValueError(f"Native image does not belong to snapshot UID {uid}")
+              price = re.fullmatch(r"(?:от )?([0-9][0-9 ]*(?:[,.][0-9]{1,2})?) ?₽",card["price"],re.I)
+              if price is None:
+                  raise ValueError(f"Unsupported price format for {uid}")
+              actual_price = Decimal(price.group(1).replace(" ","").replace(",","."))
+              current_prices = set()
+              for item in [row,*editions]:
+                  if isinstance(item,dict) and item.get("price") not in (None,""):
+                      try:
+                          current_prices.add(Decimal(str(item["price"]).replace(" ","").replace(",", ".")))
+                      except InvalidOperation:
+                          continue
+              if actual_price <= 0 or actual_price not in current_prices:
+                  raise ValueError(f"Native price does not belong to snapshot UID {uid}")
+              image, link = map(urlsplit, (card["photo"],card["href"]))
+              if link.scheme != "https" or link.netloc != "gidvms.ru" or parse_qs(link.query).get("gp") != [uid]:
+                  raise ValueError(f"Wrong product link for {uid}")
+              if image.scheme != "https" or not image.hostname or not image.hostname.endswith((".tildacdn.com",".tildacdn.net",".tildacdn.info")):
+                  raise ValueError(f"Untrusted native photo for {uid}")
+
           def verify(route, rendered, products):
               first, other = rendered
               if (first["total"],first["heading"]) != (other["total"],other["heading"]):
                   raise ValueError("Viewport results disagree")
+              cards = []
               ids = set()
-              for card, mobile in zip(first["cards"], other["cards"],strict=True):
-                  uid = card["uid"]
-                  if any(card[k] != mobile[k] for k in ("uid","price","title","href")) or photo_id(card["photo"]) != photo_id(mobile["photo"]):
-                      raise ValueError(f"Viewport cards disagree for {uid}")
-                  if uid in ids or uid not in products:
-                      raise ValueError(f"Wrong UID {uid}")
-                  ids.add(uid)
-                  row = products[uid]
-                  gallery = row.get("gallery") or []
-                  if isinstance(gallery,str):
-                      gallery = json.loads(gallery)
-                  editions = row.get("editions") or []
-                  own_photos = {photo_id(entry["img"]) for entry in [*gallery,*editions] if isinstance(entry,dict) and entry.get("img")}
-                  if photo_id(card["photo"]) not in own_photos:
-                      raise ValueError(f"Native image does not belong to snapshot UID {uid}")
-                  price = re.fullmatch(r"(?:от )?([0-9][0-9 ]*(?:[,.][0-9]{1,2})?) ?₽",card["price"],re.I)
-                  if price is None:
-                      raise ValueError(f"Unsupported price format for {uid}")
-                  actual_price = Decimal(price.group(1).replace(" ","").replace(",","."))
-                  current_prices = set()
-                  for item in [row,*editions]:
-                      if isinstance(item,dict) and item.get("price") not in (None,""):
-                          try:
-                              current_prices.add(Decimal(str(item["price"]).replace(" ","").replace(",", ".")))
-                          except InvalidOperation:
-                              continue
-                  if actual_price <= 0 or actual_price not in current_prices:
-                      raise ValueError(f"Native price does not belong to snapshot UID {uid}")
-                  image, link = map(urlsplit, (card["photo"],card["href"]))
-                  if link.scheme != "https" or link.netloc != "gidvms.ru" or parse_qs(link.query).get("gp") != [uid]:
-                      raise ValueError(f"Wrong product link for {uid}")
-                  if image.scheme != "https" or not image.hostname or not image.hostname.endswith((".tildacdn.com",".tildacdn.net",".tildacdn.info")):
-                      raise ValueError(f"Untrusted native photo for {uid}")
+              for card, mobile in zip(first["cards"], other["cards"]):
+                  try:
+                      if card["uid"] in ids:
+                          raise ValueError("Duplicate product in native list")
+                      verify_card(card,mobile,products)
+                  except (ValueError,TypeError,KeyError):
+                      if len(cards) < 4: raise
+                      break
+                  ids.add(card["uid"])
+                  cards.append(card)
+              if len(cards) < 4: raise ValueError("Incomplete native first row")
+              first = {**first, "cards":cards[:4]}
+              if cards[4:]: first["followingCards"] = cards[4:12]
               if route == TOWEL_BRANDS_ROUTE:
                   brands=checked_towel_brands(first,other,products)
                   first.pop('towelWitnesses',None)
@@ -559,6 +592,10 @@ jobs:
               if not 0 <= int(time.time() * 1000) - stamp <= 86_400_000:
                   raise ValueError("Inventory generation is outside its storefront validity window")
               for route, page in (manifest["pages"] | shower_pages).items():
+                  tail = page.get("followingCards", [])
+                  if (len(page["cards"]) != 4 or not isinstance(tail,list) or len(tail) > 8 or
+                          any("preview" in c for c in tail) or len({c["uid"] for c in page["cards"]+tail}) != 4+len(tail)):
+                      raise ValueError(f"Invalid initial cards for {route}")
                   part = page["part"]
                   if not isinstance(part, str) or not part.isascii() or not part.isdecimal() or part not in inventory["parts"]:
                       raise ValueError(f"Unknown inventory for {route}")
