@@ -481,8 +481,20 @@ const publications = (() => {
  }
  function closePost(){
    if(!postDialog)return;
-   if(owner.history.state?.gidJournalDetail){owner.history.back();return}
+   const state=owner.history.state;
+   if(state?.gidLinkedPost || (localHistory.length && state?.gidJournalDetail)){owner.history.back();return}
    if(localHistory.length){backInSection();return}
+   if(state?.gidJournalDetail && state.section==='publikatsii' && state.gridUrl){
+     const origin=new URL(state.origin||paths.publikatsii,location.origin);
+     if(origin.origin===location.origin && origin.pathname.replace(/\/$/,'')===paths.publikatsii){owner.history.back();return}
+     const grid=new URL(paths.publikatsii,location.origin), query=new URL(state.gridUrl,location.origin).searchParams;
+     if(query.get('cat'))grid.searchParams.set('cat',query.get('cat'));
+     if(Number(query.get('page'))>1)grid.searchParams.set('page',query.get('page'));
+     for(const [key,value] of origin.searchParams)if(/^(utm_|yclid$|gclid$|_openstat$)/i.test(key))grid.searchParams.append(key,value);
+     if(state.gidGridPosition?.id)grid.hash='j-cover-'+state.gidGridPosition.id;
+     owner.history.replaceState({gidGridPosition:state.gidGridPosition},'',grid.href);
+     location.reload();return;
+   }
    const back=postDialog.querySelector('[data-shop-back]')?.dataset.shopBack;
    location.assign(back||paths.publikatsii);
  }
@@ -530,6 +542,16 @@ const publications = (() => {
      window.gidJournalBindPost(node);
      window.gidJournalMobilePosts(dialog,node,url,closePost);
      if(section==='publikatsii')publications.post(node,dialog);
+     if(section==='publikatsii'){
+       const saved=history.state?.gidPostPosition;
+       if(saved?.id===article.dataset.post){
+         if(saved.expanded)article.setAttribute('data-expanded','');
+         const reading=article.querySelector('.j-post-reading'),main=article.querySelector('.j-post-main');
+         if(reading)reading.scrollTop=saved.reading;
+         if(main)main.scrollTop=saved.main;
+         slot.scrollTop+=node.getBoundingClientRect().top-slot.getBoundingClientRect().top+saved.offset;
+       }else slot.scrollTop=0;
+     }
      applyJournalPost(node.dataset,false);
      dialog.setAttribute('aria-label',node.querySelector('h1')?.textContent||'Просмотр публикации');
      if(!dialog.contains(document.activeElement))dialog.querySelector('.gj-post-close').focus({preventScroll:true});
@@ -647,6 +669,15 @@ const publications = (() => {
      if(node.querySelector('.j-feed'))trackJournalFeed(node);
      const coverHash=new URL(url).hash||((standalone&&!permalink&&section!=='lenta')?location.hash:'');
      focusCover(coverHash);
+     const saved=history.state?.gidGridPosition;
+     if(section==='publikatsii' && !postDialog && saved?.url===url){
+       const card=Array.from(node.querySelectorAll('.j-card')).find(a=>a.dataset.post===saved.id);
+       if(card){
+         panel.scrollTop=saved.panel;
+         content.scrollTop=saved.content;
+         card.focus({preventScroll:true});
+       }
+     }
      const hash=new URL(url).hash;if(hash){const target=document.getElementById(hash.slice(1));if(target){const stream=target.closest('.j-stream');if(stream)stream.scrollTop+=target.getBoundingClientRect().top-stream.getBoundingClientRect().top}}
      if(localHistory.length)node.querySelector('.j-post-overlay .j-back')?.focus({preventScroll:true});
    }catch{if(permalink&&standalone&&!postDialog&&!readingFeed()&&!localHistory.length&&panel&&current===request){document.body.classList.remove('gj-live');removePanel(false);return}if(panel&&current===request){const link=document.createElement('a');link.className='j-back';link.href=url;link.textContent='Открыть материалы';content.replaceChildren(link)}}
@@ -808,11 +839,37 @@ const publications = (() => {
    if(shop.classList.contains('gvs-mega-open')){const b=shop.querySelector('.gvs-mobile-menu-btn');if(b?.getClientRects().length){b.click();if(trigger.closest('#rv339-menu'))source=b}}
    open(k,source,null);if(!hover)panel.querySelector('[aria-current]')?.focus({preventScroll:true});
  }
+ function rememberPostLink(link){
+   if(section!=='publikatsii' || !link.matches('a[href]') || !link.closest('.j-body,.gp-product-actions') ||
+      link.hasAttribute('download') || !['','_self','_top'].includes(link.target) || (link.target==='_top' && window!==window.top))return false;
+   const dest=new URL(link.href),slug=slugOf(dest.href),article=link.closest('.j-open-post');
+   if(!article || dest.origin!==location.origin || !slug || dest.hash)return false;
+   const id=article.dataset.post,slot=postDialog.querySelector('.gj-post-slot');
+   if(slot.getAttribute('aria-busy')==='true')return true;
+   const gridCard=Array.from(panel.querySelectorAll('.j-card[data-post]')).find(card=>slugOf(card.href)===slug);
+   const next=gridCard?.dataset.post||(Object.hasOwn(feedKnown,slug)?feedKnown[slug]:'');
+   const api=uid=>endpoint+'?view=publikatsii&post='+encodeURIComponent(uid);
+   const frame=Array.from(article.querySelectorAll('.j-frame-dots button')).findIndex(b=>b.getAttribute('aria-current')==='true');
+   const state={...history.state,section,gidPostSource:true,url:api(id),frame:Math.max(0,frame),gidPostPosition:{
+     id,expanded:article.hasAttribute('data-expanded'),reading:article.querySelector('.j-post-reading')?.scrollTop||0,
+     main:article.querySelector('.j-post-main')?.scrollTop||0,
+     offset:Math.max(0,slot.getBoundingClientRect().top-article.closest('.j-v3').getBoundingClientRect().top)
+   }};
+   const source=new URL(article.dataset.canonical,location.origin);
+   for(const [key,value] of new URLSearchParams(location.search))if(/^(utm_|yclid$|gclid$|_openstat$)/i.test(key)&&!source.searchParams.has(key))source.searchParams.append(key,value);
+   owner.history.replaceState(state,'',source.href);
+   if(!next)return false;
+   if(next===id)return true;
+   const url=api(next);
+   owner.history.pushState({...state,gidJournalDetail:true,gidLinkedPost:true,gidPostSource:false,gidPostPosition:null,url,frame:0},'',dest.href);
+   loadPost(url);return true;
+ }
  function navigate(a,frame=0,source=a){
    const c=panel.querySelector('.gj-content'),url=a.dataset.detail||a.href;
    if(a.matches('.j-post-neighbor')&&a.dataset.detail){
      if(!url.startsWith(endpoint))return false;
-     owner.history.replaceState(localHistory.length?{...owner.history.state,gidJournalDetail:true,section,url,frame:0}:owner.history.state,'',a.href);
+     const state=owner.history.state;
+     owner.history.replaceState(localHistory.length||state?.gidLinkedPost||state?.gidPostSource?{...state,section,url,frame:0,gidPostPosition:null}:state,'',a.href);
      loadContent(url);return true;
    }
    if(a.matches('.j-back')&&!localHistory.length&&a.dataset.shopBack){
@@ -824,7 +881,9 @@ const publications = (() => {
      if(localHistory.length)return true;
      const node=c.firstElementChild;
      localHistory.push({node,anchor:source,url:c.dataset.url,y:(readingFeed()?c:panel).scrollTop,gridY:c.scrollTop,streamY:node.querySelector('.j-stream')?.scrollTop,address:owner.location.href});
-     owner.history.pushState({gidJournalDetail:true,section,url,gridUrl:c.dataset.url,frame,feedToken:readingFeed()?feedTrail.at(-1)?.token||'direct':null,opener:a.getAttribute('href'),origin:owner.location.href},'',a.href);
+     const position=section==='publikatsii'?{id:a.dataset.post,url:c.dataset.url,panel:panel.scrollTop,content:c.scrollTop}:null;
+     if(position)owner.history.replaceState({...owner.history.state,gidGridPosition:position},'');
+     owner.history.pushState({gidJournalDetail:true,section,url,gridUrl:c.dataset.url,frame,feedToken:readingFeed()?feedTrail.at(-1)?.token||'direct':null,opener:a.getAttribute('href'),origin:owner.location.href,gidGridPosition:position},'',a.href);
    }
    if(!a.dataset.detail&&standalone&&section==='publikatsii'&&!permalink){
      const query=new URL(url).searchParams, address=new URL(paths.publikatsii,location.origin);
@@ -841,6 +900,7 @@ const publications = (() => {
      e.preventDefault();e.stopImmediatePropagation();location.assign('/');return;
    }
    if(postDialog?.contains(el)){
+     if(rememberPostLink(el)){e.preventDefault();e.stopImmediatePropagation();return}
      if(readingFeed()){
        const story=el.closest('.j-open-post'),slug=story&&slugOf(story.dataset.seoUrl||story.dataset.canonical);
        if(slug)story.dataset.canonical=feedLink(slug);
@@ -884,6 +944,17 @@ const publications = (() => {
  document.addEventListener('pointerdown',e=>{if(!postDialog&&panel&&!panel.contains(e.target)&&!e.target.closest('.j-lightbox-v3,.gj-ribbon,.gid-publications-link,[data-gj-open],.gvs-mobile-menu-btn,.gvs-logo'))leaveForShop()});
  window.addEventListener('keydown',e=>{if(!postDialog&&e.key==='Escape'&&panel&&!document.querySelector('.j-lightbox-v3,.gj-story-overlay[open]')){e.preventDefault();shut(true)}});
  owner.addEventListener('popstate',event=>{
+   const target=owner.history.state;
+   if(section==='publikatsii' && panel){
+     if((target?.gidJournalDetail||target?.gidPostSource) && (postDialog||localHistory.length) && target.url?.startsWith(endpoint+'?')){
+       event.stopImmediatePropagation();
+       loadPost(target.url,Number(target.frame)||0);return;
+     }
+     const grid=localHistory.at(-1);
+     if(grid && !target?.gidJournalDetail && location.href===grid.address){
+       event.stopImmediatePropagation();backInSection();return;
+     }
+   }
    const origin=readingFeed()&&feedTrail.at(-1);
    if(origin && !postDialog && location.href===origin.address && history.state?.token!==origin.token){
      // The mounted shop is still at this catalogue position. Only dismiss its feed.
@@ -909,6 +980,7 @@ const publications = (() => {
      if(!node)return;
      const anchor=Array.from(node.querySelectorAll('a[href]')).find(a=>a.getAttribute('href')===state.opener);
      if(!anchor)return;
+     if(section==='publikatsii')event.stopImmediatePropagation();
      localHistory.push({node,anchor,url:content.dataset.url,y:(readingFeed()?content:panel).scrollTop,gridY:content.scrollTop,streamY:node.querySelector('.j-stream')?.scrollTop,address:state.origin||paths[section]});
      loadContent(state.url);return;
    }
