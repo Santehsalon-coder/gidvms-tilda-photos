@@ -162,7 +162,16 @@ jobs:
             if (!total) return false;
             const cells = [...grid.children].filter(el => el.offsetWidth);
             if (cells.length < 4 || !cells.slice(0,4).every(el => /^\d{12}$/.test(el.dataset.productUid))) return false;
-            const cards = cells.slice(0,12).map(el => {
+            const products = [];
+            let palette;
+            for (const cell of cells) {
+              if (/^\d{12}$/.test(cell.dataset.productUid)) products.push(cell);
+              else if (!palette && cell.matches('.g399-palette-card[data-palette408]') && cell.querySelector('[data-gpal-info408]')) {
+                palette = {after:products.length, furniture:cell.querySelector('[data-gpal-info408]').dataset.gpalInfo408 === 'furniture'};
+              } else break;
+              if (products.length === 12) break;
+            }
+            const cards = products.map(el => {
               const image = el.querySelector('.gc10-photo img,.gp12-photo img');
               const link = el.querySelector('a.gc10-photo,a.gp12-photo');
               let href = link?.href || '';
@@ -185,7 +194,7 @@ jobs:
             const end = cards.findIndex(c => !/^\d{12}$/.test(c.uid) || !c.title || !c.price.includes('₽') || !c.href || !c.photo);
             if (end >= 0) cards.length = end;
             if (cards.length < 4) return false;
-            return {heading:text(root.querySelector('h1')), total:Number(total[1].replace(/ /g,'')), cards};
+            return {heading:text(root.querySelector('h1')), total:Number(total[1].replace(/ /g,'')), cards, ...(palette && palette.after<cards.length ? {palette} : {})};
           }"""
 
           TOWEL_BRANDS_ROUTE = "/?gc=polotentsesushiteli"
@@ -312,6 +321,7 @@ jobs:
                       if any(before[k] != after[k] for k in ("uid","price","title","href")) or photo_id(before["photo"]) != photo_id(after["photo"]):
                           break
                       limit += 1
+                  if result.get("palette") != stable.get("palette"): raise ValueError("Native palette moved while sampling")
                   result = {**stable, "cards": stable["cards"][:limit]}
                   if part not in seen or not result.get("heading") or result["total"] < len(result["cards"]):
                       raise ValueError("Unverified native product list")
@@ -358,6 +368,7 @@ jobs:
               first, other = rendered
               if (first["total"],first["heading"]) != (other["total"],other["heading"]):
                   raise ValueError("Viewport results disagree")
+              if first.get("palette") != other.get("palette"): raise ValueError("Viewport palette positions disagree")
               cards = []
               ids = set()
               for card, mobile in zip(first["cards"], other["cards"]):
@@ -372,6 +383,7 @@ jobs:
                   cards.append(card)
               if len(cards) < 4: raise ValueError("Incomplete native first row")
               first = {**first, "cards":cards[:4]}
+              if first.get("palette", {}).get("after",0) >= len(cards): first.pop("palette",None)
               if cards[4:]: first["followingCards"] = cards[4:12]
               if route == TOWEL_BRANDS_ROUTE:
                   brands=checked_towel_brands(first,other,products)
