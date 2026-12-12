@@ -160,6 +160,12 @@ const publications = (() => {
     const parent=shopLink.parentElement;
     const primary=shopLink.cloneNode(true);
     primary.className='gp-cta';
+    if(sofia){
+      const original=new URL(shopLink.href);
+      if(original.searchParams.get('gp')==='200964587333' && original.searchParams.get('gv')==='619778173503'){
+        primary.href='https://gidvms.ru/product/vanna-sofiya-ral-5002-150x70-sm-glyantsevaya-tolko-vanna/104022/';
+      }
+    }
     primary.textContent=sofia?'Выбрать размер «Софии»':shopLink.textContent.trim();
     if(!primary.textContent || /^https?:\/\//i.test(primary.textContent))primary.textContent='Посмотреть товар';
     actions.append(primary);
