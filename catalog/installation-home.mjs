@@ -68,9 +68,10 @@ function patchEntry(view) {
   }
 }
 
-async function buildDocument(source, required) {
+async function buildDocument(source, required, readNative) {
   if(typeof source!=='string' || source.length>6000000)throw new Error('Неожиданный размер исходной страницы');
-  let view=parse(source);
+  const packed=/<script\b[^>]*>\s*(?:GVSNativeBlocks\.(?:header|details)\(|document\.write\(\s*window\.GVSNativeBlocks\.)/i.test(source);
+  let view=packed ? parse(source) : await readNative(source);
   const page=view.querySelector('#allrecords');
   if(page?.dataset.tildaProjectId!=='25163343' || page.dataset.tildaPageId!=='214257109')throw new Error('Не найдена главная страница магазина');
   const manifests=[...view.querySelectorAll('script[src][integrity]')];
@@ -110,19 +111,26 @@ async function buildDocument(source, required) {
   return view;
 }
 
-export async function readCatalog(required) {
-  let primary;
-  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),20000);
-  try {
-    const reply=await fetch('/',{credentials:'same-origin',cache:'default',signal:controller.signal});
+export async function readCatalog(required, request, readNative=parse) {
+  const fetchHome=({signal})=>fetch('/',{credentials:'same-origin',cache:'default',signal});
+  const getText=async (load, controller)=>{
+    const reply=await load(controller);
     if(!reply.ok)throw new Error('Главная страница: HTTP '+reply.status);
-    primary=await reply.text();
-  }catch(error){if(!document.getElementById('gvs-catalog-template'))throw error;}
-  finally{clearTimeout(timer);}
-  if(primary){
-    try{return await buildDocument(primary,required);}
-    catch(error){if(!document.getElementById('gvs-catalog-template'))throw error;}
+    return reply.text();
+  };
+  const embedded=document.getElementById('gvs-catalog-template');
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),20000);
+  let primary;
+  try {
+    try {
+      primary=await getText(request || fetchHome,controller);
+      return await buildDocument(primary,required,readNative);
+    }catch(error){
+      if(!embedded)throw error;
+    }
+    const snapshot=JSON.parse(embedded.textContent);
+    if(snapshot!==primary)return await buildDocument(snapshot,required,readNative);
+    return await buildDocument(await getText(fetchHome,controller),required,readNative);
   }
-  const snapshot=JSON.parse(document.getElementById('gvs-catalog-template').textContent);
-  return buildDocument(snapshot,required);
+  finally{clearTimeout(timer);}
 }
