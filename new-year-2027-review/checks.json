@@ -1,0 +1,1332 @@
+{
+  "date": "2026-12-28",
+  "browser": "Chromium 131.0.6778.0",
+  "source": "https://gidvms.ru/",
+  "home_sha256": "360462ff2036df27ea25ddb3d5451dea981097ee5ff63ca734a19d1f705d4646",
+  "scope": "Изолированная локальная копия. Планшетный показ в сетке из 36 снимков включён отдельно. В тесте скорости скрытие баннера на планшетах сохранено.",
+  "legend": {
+    "banner": "x, y, ширина, высота в CSS px",
+    "pine": "x, y, ширина, высота в CSS px",
+    "requests": "число запросов ёлки",
+    "interactive": "перехват клика по центру ёлки",
+    "images": "видимые изображения без полученного размера",
+    "air": "число дорожек снежинок, включая участки у краёв",
+    "anim": "сохранилась исходная анимация",
+    "overflow": "горизонтальное переполнение в px",
+    "hero": "момент появления размеров картинки главного баннера в кадре, мс",
+    "fcp": "первая отрисовка контента, мс",
+    "shift": "сумма layout-shift без недавнего ввода за время наблюдения на всей странице, не полевой CLS",
+    "mode": "before — исходная версия, on — оформление включено, off — отключено"
+  },
+  "screens": [
+    {
+      "width": 320,
+      "height": 640,
+      "tablet_local_css": false,
+      "requests": 1,
+      "slides": [
+        {
+          "banner": [
+            11,
+            108,
+            298,
+            240
+          ],
+          "pine": [
+            78,
+            304,
+            19,
+            38
+          ],
+          "intersections": [],
+          "title": "Ванны из искусственного камня",
+          "button": "Выбрать ванну",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            11,
+            108,
+            298,
+            240
+          ],
+          "pine": [
+            78,
+            304,
+            19,
+            38
+          ],
+          "intersections": [],
+          "title": "Зеркала и мебель на заказ",
+          "button": "Перейти",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            11,
+            108,
+            298,
+            240
+          ],
+          "pine": [
+            78,
+            304,
+            19,
+            38
+          ],
+          "intersections": [],
+          "title": "Всё для душевой",
+          "button": "Выбрать",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            11,
+            108,
+            298,
+            240
+          ],
+          "pine": [
+            78,
+            304,
+            19,
+            38
+          ],
+          "intersections": [],
+          "title": "Инсталляция + унитаз",
+          "button": "К комплектам",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "tablet_local_css": false,
+      "requests": 1,
+      "slides": [
+        {
+          "banner": [
+            11,
+            108,
+            353,
+            240
+          ],
+          "pine": [
+            155,
+            248,
+            33,
+            65
+          ],
+          "intersections": [],
+          "title": "Ванны из искусственного камня",
+          "button": "Выбрать ванну",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            11,
+            108,
+            353,
+            240
+          ],
+          "pine": [
+            155,
+            248,
+            33,
+            65
+          ],
+          "intersections": [],
+          "title": "Зеркала и мебель на заказ",
+          "button": "Перейти",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            11,
+            108,
+            353,
+            240
+          ],
+          "pine": [
+            155,
+            248,
+            33,
+            65
+          ],
+          "intersections": [],
+          "title": "Всё для душевой",
+          "button": "Выбрать",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            11,
+            108,
+            353,
+            240
+          ],
+          "pine": [
+            155,
+            248,
+            33,
+            65
+          ],
+          "intersections": [],
+          "title": "Инсталляция + унитаз",
+          "button": "К комплектам",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "tablet_local_css": false,
+      "requests": 1,
+      "slides": [
+        {
+          "banner": [
+            11,
+            108,
+            368,
+            240
+          ],
+          "pine": [
+            153,
+            241,
+            36,
+            72
+          ],
+          "intersections": [],
+          "title": "Ванны из искусственного камня",
+          "button": "Выбрать ванну",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            11,
+            108,
+            368,
+            240
+          ],
+          "pine": [
+            153,
+            241,
+            36,
+            72
+          ],
+          "intersections": [],
+          "title": "Зеркала и мебель на заказ",
+          "button": "Перейти",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            11,
+            108,
+            368,
+            240
+          ],
+          "pine": [
+            153,
+            241,
+            36,
+            72
+          ],
+          "intersections": [],
+          "title": "Всё для душевой",
+          "button": "Выбрать",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            11,
+            108,
+            368,
+            240
+          ],
+          "pine": [
+            153,
+            241,
+            36,
+            72
+          ],
+          "intersections": [],
+          "title": "Инсталляция + унитаз",
+          "button": "К комплектам",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "tablet_local_css": false,
+      "requests": 1,
+      "slides": [
+        {
+          "banner": [
+            11,
+            108,
+            408,
+            240
+          ],
+          "pine": [
+            167,
+            235,
+            39,
+            78
+          ],
+          "intersections": [],
+          "title": "Ванны из искусственного камня",
+          "button": "Выбрать ванну",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            11,
+            108,
+            408,
+            240
+          ],
+          "pine": [
+            167,
+            235,
+            39,
+            78
+          ],
+          "intersections": [],
+          "title": "Зеркала и мебель на заказ",
+          "button": "Перейти",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            11,
+            108,
+            408,
+            240
+          ],
+          "pine": [
+            167,
+            235,
+            39,
+            78
+          ],
+          "intersections": [],
+          "title": "Всё для душевой",
+          "button": "Выбрать",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            11,
+            108,
+            408,
+            240
+          ],
+          "pine": [
+            167,
+            235,
+            39,
+            78
+          ],
+          "intersections": [],
+          "title": "Инсталляция + унитаз",
+          "button": "К комплектам",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 12,
+          "roller": "1 из 34",
+          "anim": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "tablet_local_css": true,
+      "requests": 1,
+      "slides": [
+        {
+          "banner": [
+            20,
+            139,
+            728,
+            236
+          ],
+          "pine": [
+            435,
+            198,
+            78,
+            155
+          ],
+          "intersections": [],
+          "title": "Ванны из искусственного камня",
+          "button": "Выбрать ванну",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 16,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            20,
+            139,
+            728,
+            236
+          ],
+          "pine": [
+            435,
+            198,
+            78,
+            155
+          ],
+          "intersections": [],
+          "title": "Зеркала и мебель на заказ",
+          "button": "Перейти",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 16,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            20,
+            139,
+            728,
+            236
+          ],
+          "pine": [
+            435,
+            198,
+            78,
+            155
+          ],
+          "intersections": [],
+          "title": "Всё для душевой",
+          "button": "Выбрать",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 16,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            20,
+            139,
+            728,
+            236
+          ],
+          "pine": [
+            435,
+            198,
+            78,
+            155
+          ],
+          "intersections": [],
+          "title": "Инсталляция + унитаз",
+          "button": "К комплектам",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 16,
+          "roller": "1 из 34",
+          "anim": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "tablet_local_css": true,
+      "requests": 1,
+      "slides": [
+        {
+          "banner": [
+            20,
+            178,
+            984,
+            266
+          ],
+          "pine": [
+            580,
+            210,
+            105,
+            210
+          ],
+          "intersections": [],
+          "title": "Ванны из искусственного камня",
+          "button": "Выбрать ванну",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 16,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            20,
+            178,
+            984,
+            266
+          ],
+          "pine": [
+            580,
+            210,
+            105,
+            210
+          ],
+          "intersections": [],
+          "title": "Зеркала и мебель на заказ",
+          "button": "Перейти",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 16,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            20,
+            178,
+            984,
+            266
+          ],
+          "pine": [
+            580,
+            210,
+            105,
+            210
+          ],
+          "intersections": [],
+          "title": "Всё для душевой",
+          "button": "Выбрать",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 16,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            20,
+            178,
+            984,
+            266
+          ],
+          "pine": [
+            580,
+            210,
+            105,
+            210
+          ],
+          "intersections": [],
+          "title": "Инсталляция + унитаз",
+          "button": "К комплектам",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 16,
+          "roller": "1 из 34",
+          "anim": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "tablet_local_css": false,
+      "requests": 1,
+      "slides": [
+        {
+          "banner": [
+            20,
+            140,
+            1326,
+            280
+          ],
+          "pine": [
+            798,
+            158,
+            118,
+            236
+          ],
+          "intersections": [],
+          "title": "Ванны из искусственного камня",
+          "button": "Выбрать ванну",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 25,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            20,
+            140,
+            1326,
+            280
+          ],
+          "pine": [
+            798,
+            158,
+            118,
+            236
+          ],
+          "intersections": [],
+          "title": "Зеркала и мебель на заказ",
+          "button": "Перейти",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 25,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            20,
+            140,
+            1326,
+            280
+          ],
+          "pine": [
+            798,
+            158,
+            118,
+            236
+          ],
+          "intersections": [],
+          "title": "Всё для душевой",
+          "button": "Выбрать",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 25,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            20,
+            140,
+            1326,
+            280
+          ],
+          "pine": [
+            798,
+            158,
+            118,
+            236
+          ],
+          "intersections": [],
+          "title": "Инсталляция + унитаз",
+          "button": "К комплектам",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 25,
+          "roller": "1 из 34",
+          "anim": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "tablet_local_css": false,
+      "requests": 1,
+      "slides": [
+        {
+          "banner": [
+            20,
+            140,
+            1400,
+            348
+          ],
+          "pine": [
+            820,
+            163,
+            147,
+            293
+          ],
+          "intersections": [],
+          "title": "Ванны из искусственного камня",
+          "button": "Выбрать ванну",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 25,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            20,
+            140,
+            1400,
+            348
+          ],
+          "pine": [
+            820,
+            163,
+            147,
+            293
+          ],
+          "intersections": [],
+          "title": "Зеркала и мебель на заказ",
+          "button": "Перейти",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 25,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            20,
+            140,
+            1400,
+            348
+          ],
+          "pine": [
+            820,
+            163,
+            147,
+            293
+          ],
+          "intersections": [],
+          "title": "Всё для душевой",
+          "button": "Выбрать",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 25,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            20,
+            140,
+            1400,
+            348
+          ],
+          "pine": [
+            820,
+            163,
+            147,
+            293
+          ],
+          "intersections": [],
+          "title": "Инсталляция + унитаз",
+          "button": "К комплектам",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 25,
+          "roller": "1 из 34",
+          "anim": true
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "tablet_local_css": false,
+      "requests": 1,
+      "slides": [
+        {
+          "banner": [
+            240,
+            140,
+            1440,
+            348
+          ],
+          "pine": [
+            1067,
+            163,
+            147,
+            293
+          ],
+          "intersections": [],
+          "title": "Ванны из искусственного камня",
+          "button": "Выбрать ванну",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 25,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            240,
+            140,
+            1440,
+            348
+          ],
+          "pine": [
+            1067,
+            163,
+            147,
+            293
+          ],
+          "intersections": [],
+          "title": "Зеркала и мебель на заказ",
+          "button": "Перейти",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 25,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            240,
+            140,
+            1440,
+            348
+          ],
+          "pine": [
+            1067,
+            163,
+            147,
+            293
+          ],
+          "intersections": [],
+          "title": "Всё для душевой",
+          "button": "Выбрать",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 25,
+          "roller": "1 из 34",
+          "anim": true
+        },
+        {
+          "banner": [
+            240,
+            140,
+            1440,
+            348
+          ],
+          "pine": [
+            1067,
+            163,
+            147,
+            293
+          ],
+          "intersections": [],
+          "title": "Инсталляция + унитаз",
+          "button": "К комплектам",
+          "images": 0,
+          "overflow": 0,
+          "onlyOne": true,
+          "interactive": false,
+          "active": true,
+          "air": 25,
+          "roller": "1 из 34",
+          "anim": true
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "local_runs": [
+    {
+      "shift": 0,
+      "hero": 722,
+      "heroSize": [
+        390,
+        252
+      ],
+      "catalogY": 348,
+      "decor": 0,
+      "fcp": 667,
+      "animations": 0,
+      "width": 390,
+      "mode": "before",
+      "trees": 0
+    },
+    {
+      "shift": 0,
+      "hero": 597,
+      "heroSize": [
+        390,
+        252
+      ],
+      "catalogY": 348,
+      "decor": 1,
+      "fcp": 610,
+      "animations": 21,
+      "width": 390,
+      "mode": "on",
+      "trees": 1
+    },
+    {
+      "shift": 1,
+      "hero": 428,
+      "heroSize": [
+        390,
+        252
+      ],
+      "catalogY": 348,
+      "decor": 0,
+      "fcp": 385,
+      "animations": 0,
+      "width": 390,
+      "mode": "off",
+      "trees": 0
+    },
+    {
+      "shift": 0,
+      "hero": 495,
+      "heroSize": [
+        390,
+        252
+      ],
+      "catalogY": 348,
+      "decor": 1,
+      "fcp": 463,
+      "animations": 21,
+      "width": 390,
+      "mode": "on",
+      "trees": 1
+    },
+    {
+      "shift": 1,
+      "hero": 541,
+      "heroSize": [
+        390,
+        252
+      ],
+      "catalogY": 348,
+      "decor": 0,
+      "fcp": 500,
+      "animations": 0,
+      "width": 390,
+      "mode": "before",
+      "trees": 0
+    },
+    {
+      "shift": 0,
+      "hero": 461,
+      "heroSize": [
+        390,
+        252
+      ],
+      "catalogY": 348,
+      "decor": 0,
+      "fcp": 424,
+      "animations": 0,
+      "width": 390,
+      "mode": "before",
+      "trees": 0
+    },
+    {
+      "shift": 0,
+      "hero": 439,
+      "heroSize": [
+        390,
+        252
+      ],
+      "catalogY": 348,
+      "decor": 1,
+      "fcp": 412,
+      "animations": 21,
+      "width": 390,
+      "mode": "on",
+      "trees": 1
+    },
+    {
+      "shift": 0.01,
+      "hero": 513,
+      "heroSize": [
+        1440,
+        380
+      ],
+      "catalogY": 506,
+      "decor": 0,
+      "fcp": 461,
+      "animations": 0,
+      "width": 1440,
+      "mode": "before",
+      "trees": 0
+    },
+    {
+      "shift": 0.01,
+      "hero": 591,
+      "heroSize": [
+        1440,
+        380
+      ],
+      "catalogY": 506,
+      "decor": 1,
+      "fcp": 481,
+      "animations": 34,
+      "width": 1440,
+      "mode": "on",
+      "trees": 1
+    },
+    {
+      "shift": 0.01,
+      "hero": 608,
+      "heroSize": [
+        1440,
+        380
+      ],
+      "catalogY": 506,
+      "decor": 0,
+      "fcp": 558,
+      "animations": 0,
+      "width": 1440,
+      "mode": "off",
+      "trees": 0
+    },
+    {
+      "shift": 0.01,
+      "hero": 422,
+      "heroSize": [
+        1440,
+        380
+      ],
+      "catalogY": 506,
+      "decor": 1,
+      "fcp": 473,
+      "animations": 34,
+      "width": 1440,
+      "mode": "on",
+      "trees": 1
+    },
+    {
+      "shift": 0.698,
+      "hero": 460,
+      "heroSize": [
+        1440,
+        380
+      ],
+      "catalogY": 506,
+      "decor": 0,
+      "fcp": 431,
+      "animations": 0,
+      "width": 1440,
+      "mode": "before",
+      "trees": 0
+    },
+    {
+      "shift": 0.01,
+      "hero": 1870,
+      "heroSize": [
+        1440,
+        380
+      ],
+      "catalogY": 506,
+      "decor": 0,
+      "fcp": 377,
+      "animations": 0,
+      "width": 1440,
+      "mode": "before",
+      "trees": 0
+    },
+    {
+      "shift": 0.01,
+      "hero": 629,
+      "heroSize": [
+        1440,
+        380
+      ],
+      "catalogY": 506,
+      "decor": 1,
+      "fcp": 582,
+      "animations": 34,
+      "width": 1440,
+      "mode": "on",
+      "trees": 1
+    },
+    {
+      "shift": 0,
+      "heroSize": [
+        0,
+        0
+      ],
+      "catalogY": 111,
+      "decor": 0,
+      "fcp": 556,
+      "animations": 0,
+      "width": 768,
+      "mode": "on",
+      "trees": 0
+    },
+    {
+      "shift": 0.005,
+      "heroSize": [
+        0,
+        0
+      ],
+      "catalogY": 150,
+      "decor": 0,
+      "fcp": 618,
+      "animations": 0,
+      "width": 1024,
+      "mode": "on",
+      "trees": 0
+    },
+    {
+      "shift": 0.01,
+      "hero": 541,
+      "heroSize": [
+        1440,
+        380
+      ],
+      "catalogY": 506,
+      "decor": 1,
+      "fcp": 512,
+      "animations": 34,
+      "width": 1440,
+      "mode": "on",
+      "trees": 1
+    },
+    {
+      "shift": 0.698,
+      "hero": 481,
+      "heroSize": [
+        1440,
+        380
+      ],
+      "catalogY": 506,
+      "decor": 0,
+      "fcp": 460,
+      "animations": 0,
+      "width": 1440,
+      "mode": "before",
+      "trees": 0
+    },
+    {
+      "shift": 0.698,
+      "hero": 490,
+      "heroSize": [
+        1440,
+        380
+      ],
+      "catalogY": 506,
+      "decor": 0,
+      "fcp": 466,
+      "animations": 0,
+      "width": 1440,
+      "mode": "before",
+      "trees": 0
+    },
+    {
+      "shift": 0.01,
+      "hero": 431,
+      "heroSize": [
+        1440,
+        380
+      ],
+      "catalogY": 506,
+      "decor": 1,
+      "fcp": 408,
+      "animations": 34,
+      "width": 1440,
+      "mode": "on",
+      "trees": 1
+    }
+  ],
+  "resize_checked_4_slides": [
+    320,
+    360,
+    367,
+    375,
+    390,
+    430,
+    490,
+    510,
+    530,
+    550,
+    570,
+    590,
+    610,
+    630,
+    640,
+    1101,
+    1130,
+    1140,
+    1170,
+    1200,
+    1230,
+    1250,
+    1280,
+    1366,
+    1440,
+    1920
+  ]
+}

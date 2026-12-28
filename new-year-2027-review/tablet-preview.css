@@ -1,0 +1,15 @@
+@media(min-width:641px) and (max-width:1100px){
+ #gvs-shop#gvs-shop#gvs-shop main>.gvs-hero{display:block!important}
+ #gvs-shop#gvs-shop#gvs-shop .gvs-hero-box{height:clamp(236px,26vw,286px)!important;min-height:0!important;grid-template-columns:38% 30% 32%!important;grid-template-rows:minmax(0,1fr)!important}
+ #gvs-shop#gvs-shop#gvs-shop .gvs-hero-image.gvs-product-shelf{grid-area:1/3!important;padding:6px 8px 6px 0!important;min-height:0}
+ #gvs-shop#gvs-shop#gvs-shop .gvs-hero-box>.gvs-hero-copy{display:flex!important;flex-direction:column;justify-content:center;gap:8px;min-height:0;padding:14px!important}
+ #gvs-shop#gvs-shop#gvs-shop .gvs-hero-copy h2{font-size:clamp(17px,2.1vw,22px)!important;line-height:1.15!important;margin:0!important}
+ #gvs-shop#gvs-shop#gvs-shop .gvs-hero-copy p{font-size:12px!important;line-height:1.25!important;margin:0!important}
+ #gvs-shop#gvs-shop#gvs-shop .gvs-hero-copy .gvs-actions{margin:0!important;width:100%!important;grid-template-columns:1fr 1fr!important;gap:6px!important}
+ #gvs-shop#gvs-shop#gvs-shop .gvs-hero-copy .gvs-btn{min-width:0!important;min-height:35px!important;height:35px!important;font-size:11px!important;line-height:1.1!important;padding:0 3px!important}
+ #gvs-shop#gvs-shop#gvs-shop .gvs-hero-copy .gvs-hero-benefits{display:grid!important;grid-template-columns:1fr 1fr!important;font-size:10px!important;gap:4px!important;padding-top:6px!important;margin:0!important}
+ #gvs-shop#gvs-shop#gvs-shop .gvs-hero-copy .gvs-hero-benefits li{font-size:10px!important;line-height:1.2!important}
+ #gvs-shop#gvs-shop#gvs-shop .gvs-hero-copy .gvs-intro-trust{margin:0!important;gap:8px!important;font-size:10px!important}
+ #gvs-shop#gvs-shop#gvs-shop .gvs-shelf-heading h2{font-size:13px!important}
+ #gvs-shop#gvs-shop#gvs-shop .gvs-h30-desktop-controls{display:flex!important;justify-content:center;}
+}
