@@ -78,6 +78,10 @@ def validate_assets(base,fileset,stage=False):
             with p.open('xb') as f:
                 f.write(data)
         need(not p.is_symlink() and p.read_bytes()==data, 'Existing asset differs')
+        if stage:
+            # Only these two verified public assets, never private backups.
+            need(p.is_file() and p.stat().st_nlink==1, 'Expected one regular asset')
+            p.chmod(0o644)
         need(local(rel)==data,'Served asset differs: '+rel)
         print('Asset OK',rel,len(data),flush=True)
 def replace(conf,old,new):
