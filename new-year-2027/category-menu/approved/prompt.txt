@@ -1,0 +1,40 @@
+Установи на главной https://gidvms.ru новогоднее оформление восьми плиток категорий. Сначала сделай резервную копию и сверь код с актуальной разметкой сайта. Адаптируй его и установи самостоятельно.
+
+Утверждённый макет для сравнения
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/approved/approved.webp
+
+Код T123 со встроенными украшениями
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/GIDVMS-NY-T123.txt
+
+Прямые ссылки на прозрачные WebP из кода
+1. Мебель для ванной — ёлка на столешнице
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/approved/tree.webp
+
+2. Ванны из искусственного камня — утёнок в шапочке на воде
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/approved/duck.webp
+
+3. Инсталляции и унитазы — бант на раме
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/approved/bow.webp
+
+4. Зеркала — гирлянда по кругу
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/approved/ring.webp
+
+5. Зеркальные шкафы — еловая ветка с ягодами сверху
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/approved/pine.webp
+
+6. Смесители и душ — шарик на изливе
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/approved/ball.webp
+
+7. Мойки — ёлочные шары внутри чаши
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/approved/ornaments.webp
+
+8. Полотенцесушители — красное полотенце со снежинкой на перекладине
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/approved/towel.webp
+
+Оставь оригинальные фото магазина. Наложи каждое украшение один раз. Файлы по ссылкам дублируют встроенные изображения и нужны для индивидуальной подгонки. Не подменяй ими фото товаров. Для установки используй только этот комплект.
+
+Привяжи украшения к предметам. Проверь каждую плитку отдельно на ПК, планшете и телефоне. Сохрани текущие размеры, фон, скругления, порядок, текст, шрифт и ссылки. Вся плитка должна оставаться кликабельной. Сохрани обработчики, выбор вариантов, корзину и новогодний баннер. Ограничь изменения восемью плитками главной.
+
+Декор должен появляться вместе с фото, без скачков и перекрытия названий. Предусмотри единый переключатель для возврата к обычному виду.
+
+После публикации проверь ширины 320, 375, 390, 430, 768, 1024, 1440 и 1920 px, все восемь переходов и отключение декора. Пришли реальные скриншоты ПК и телефона, полную версию изменённого блока и инструкцию по его размещению и сезонному отключению.
