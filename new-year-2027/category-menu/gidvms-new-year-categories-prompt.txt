@@ -1,0 +1,46 @@
+НОВОГОДНИЕ ФОТО ДЛЯ ПЛИТОК ГЛАВНОЙ GIDVMS.RU
+
+На главной странице https://gidvms.ru оформи к Новому году восемь существующих плиток категорий. Используй текущие фотографии магазина в их исходном качестве и наложи на них готовые прозрачные WebP с декором. WebP ниже содержат только украшения, поэтому не подставляй их вместо фото целиком. Сверь исходники с действующей главной. Если фото категории с момента макета обновилось, возьми то, которое реально используется сейчас.
+
+Макет для сравнения, ширина экрана 390 px:
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/gidvms-categories-preview.webp
+
+СООТВЕТСТВИЕ ПЛИТОК И ФАЙЛОВ
+
+Мебель для ванной
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/mebel-dlya-vannoy.webp
+
+Ванны из искусственного камня
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/vanny-iz-iskusstvennogo-kamnya.webp
+
+Инсталляции и унитазы
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/installyatsii-i-unitazy.webp
+
+Зеркала
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/zerkala.webp
+
+Зеркальные шкафы
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/zerkalnye-shkafy.webp
+
+Смесители и душ
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/smesiteli-i-dush.webp
+
+Мойки
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/moyki.webp
+
+Полотенцесушители
+https://raw.githubusercontent.com/Santehsalon-coder/gidvms-tilda-photos/new-year-category-menu-2027/new-year-2027/category-menu/polotentsesushiteli.webp
+
+КАК ПРИМЕНИТЬ
+
+Сохрани исходные фото товаров, масштаб, ракурс и цвет. Декор уже собран по каждой категории: подарки у тумбы, небольшие ёлки рядом с ванной и зеркальным шкафом, игрушки у унитаза, зеркала и мойки, веточки у смесителей и полотенцесушителя. Белые точки статичные и входят в WebP.
+
+Файлы имеют прозрачный холст 344 × 432 px. Размещай слой по размерам плитки, а не по размерам самой ветки или игрушки. Пропорции украшений сохраняй. На других форматах плитки используй положение по макету как ориентир и привязывай украшение к соответствующему нижнему или боковому краю рядом с товаром. Если нужно, слегка сдвинь или уменьши декор. Заголовок, силуэт и характерные детали товара должны быть читаемы.
+
+Если в Tilda безопаснее использовать один файл на плитку, собери сезонные WebP из текущих исходных фото и этих слоёв. Заголовки оставь текстом. Если в магазине одна плитка использует разные фотографии на ПК и телефоне, собери соответствующие варианты из действующих исходников для каждого экрана. Загрузи итоговые файлы в штатное хранилище сайта. Сохрани обычные фото для возврата после праздников. Для всех восьми плиток предусмотри один сезонный переключатель.
+
+Сохрани текущий порядок плиток, названия, Inter, размеры, фон, скругления, кликабельность всей плитки, ссылки категорий, «Смотреть все» и существующие обработчики. Слой декора не должен перехватывать клики. Не затрагивай подкатегории, товары, варианты, корзину, шапку и отдельно настроенный новогодний баннер.
+
+ПРОВЕРКА
+
+Открой главную на ширинах 320, 390, 430, 768 и 1440 px. Проверь все восемь переходов пальцем и мышью, читаемость названий, положение декора, отсутствие смещения при загрузке, горизонтальной прокрутки и перекрытия товаров. При выключении оформления должны сразу возвращаться обычные фото. Пришли скриншоты ПК и телефона, полную обновлённую версию каждого затронутого блока и точное место вставки в Tilda. Номера блоков и классы определи по актуальному проекту.
